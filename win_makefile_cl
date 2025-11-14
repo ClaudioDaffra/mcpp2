@@ -1,0 +1,123 @@
+# Compiler and flags for Visual Studio 2019
+CC = cl
+CFLAGS = /W3 /O2 /I.$(MCPP_DIR) /I.$(LIB_DIR) /nologo /EHsc /D HAVE_CONFIG_H /D _CRT_SECURE_NO_WARNINGS /D strdup=_strdup /D wcsdup=_wcsdup
+LDFLAGS = /nologo
+
+# Directories
+OBJ_DIR = obj
+BIN_DIR = bin
+
+# Source files
+MCPP_SRCS = mcpp\directive.c mcpp\eval.c mcpp\expand.c mcpp\mbchar.c \
+            mcpp\preproc.c mcpp\support.c mcpp\system.c mcpp\mcpp_main.c
+
+LIB_SRCS = lib\cxx.c lib\cxx_stdio.c lib\cxx_string.c lib\exception.c \
+           lib\gc.c lib\hashMap.c lib\list.c lib\stack.c lib\vector.c
+
+MAIN_SRC = src\main.c
+
+# Object files
+MCPP_OBJS = $(OBJ_DIR)\directive.obj $(OBJ_DIR)\eval.obj $(OBJ_DIR)\expand.obj \
+            $(OBJ_DIR)\mbchar.obj $(OBJ_DIR)\preproc.obj $(OBJ_DIR)\support.obj \
+            $(OBJ_DIR)\system.obj $(OBJ_DIR)\mcpp_main.obj
+
+LIB_OBJS = $(OBJ_DIR)\lib_cxx.obj $(OBJ_DIR)\lib_cxx_stdio.obj \
+           $(OBJ_DIR)\lib_cxx_string.obj $(OBJ_DIR)\lib_exception.obj \
+           $(OBJ_DIR)\lib_gc.obj $(OBJ_DIR)\lib_hashMap.obj \
+           $(OBJ_DIR)\lib_list.obj $(OBJ_DIR)\lib_stack.obj \
+           $(OBJ_DIR)\lib_vector.obj
+
+NEW_MAIN_OBJ = $(OBJ_DIR)\main.obj
+
+# Executable name
+TARGET = $(BIN_DIR)\mcpp.exe
+
+# Default target
+all: $(TARGET)
+
+# Link executable
+$(TARGET): $(NEW_MAIN_OBJ) $(MCPP_OBJS) $(LIB_OBJS)
+	@if not exist $(BIN_DIR) mkdir $(BIN_DIR)
+	$(CC) $(LDFLAGS) /Fe$(TARGET) $(NEW_MAIN_OBJ) $(MCPP_OBJS) $(LIB_OBJS)
+
+# Compile main.c
+$(OBJ_DIR)\main.obj: src\main.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c src\main.c /Fo$(OBJ_DIR)\main.obj
+
+# Compile mcpp source files
+$(OBJ_DIR)\directive.obj: mcpp\directive.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c mcpp\directive.c /Fo$(OBJ_DIR)\directive.obj
+
+$(OBJ_DIR)\eval.obj: mcpp\eval.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c mcpp\eval.c /Fo$(OBJ_DIR)\eval.obj
+
+$(OBJ_DIR)\expand.obj: mcpp\expand.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c mcpp\expand.c /Fo$(OBJ_DIR)\expand.obj
+
+$(OBJ_DIR)\mbchar.obj: mcpp\mbchar.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c mcpp\mbchar.c /Fo$(OBJ_DIR)\mbchar.obj
+
+$(OBJ_DIR)\preproc.obj: mcpp\preproc.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c mcpp\preproc.c /Fo$(OBJ_DIR)\preproc.obj
+
+$(OBJ_DIR)\support.obj: mcpp\support.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c mcpp\support.c /Fo$(OBJ_DIR)\support.obj
+
+$(OBJ_DIR)\system.obj: mcpp\system.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c mcpp\system.c /Fo$(OBJ_DIR)\system.obj
+
+$(OBJ_DIR)\mcpp_main.obj: mcpp\mcpp_main.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c mcpp\mcpp_main.c /Fo$(OBJ_DIR)\mcpp_main.obj
+
+# Compile lib source files
+$(OBJ_DIR)\lib_cxx.obj: lib\cxx.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c lib\cxx.c /Fo$(OBJ_DIR)\lib_cxx.obj
+
+$(OBJ_DIR)\lib_cxx_stdio.obj: lib\cxx_stdio.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c lib\cxx_stdio.c /Fo$(OBJ_DIR)\lib_cxx_stdio.obj
+
+$(OBJ_DIR)\lib_cxx_string.obj: lib\cxx_string.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c lib\cxx_string.c /Fo$(OBJ_DIR)\lib_cxx_string.obj
+
+$(OBJ_DIR)\lib_exception.obj: lib\exception.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c lib\exception.c /Fo$(OBJ_DIR)\lib_exception.obj
+
+$(OBJ_DIR)\lib_gc.obj: lib\gc.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c lib\gc.c /Fo$(OBJ_DIR)\lib_gc.obj
+
+$(OBJ_DIR)\lib_hashMap.obj: lib\hashMap.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c lib\hashMap.c /Fo$(OBJ_DIR)\lib_hashMap.obj
+
+$(OBJ_DIR)\lib_list.obj: lib\list.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c lib\list.c /Fo$(OBJ_DIR)\lib_list.obj
+
+$(OBJ_DIR)\lib_stack.obj: lib\stack.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c lib\stack.c /Fo$(OBJ_DIR)\lib_stack.obj
+
+$(OBJ_DIR)\lib_vector.obj: lib\vector.c
+	@if not exist $(OBJ_DIR) mkdir $(OBJ_DIR)
+	$(CC) $(CFLAGS) /c lib\vector.c /Fo$(OBJ_DIR)\lib_vector.obj
+
+# Clean target
+clean:
+	@if exist $(OBJ_DIR) rd /s /q $(OBJ_DIR)
+	@if exist $(BIN_DIR)\mcpp.exe del /q $(BIN_DIR)\mcpp.exe
+
+.PHONY: all

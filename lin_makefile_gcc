@@ -1,0 +1,49 @@
+# Compiler and flags
+CC = gcc
+#CFLAGS = -Wall -Wextra -Wpedantic -O2 -I./mcpp -I./lib
+CFLAGS = -Wall -Wextra -O2 -I./mcpp -I./lib
+
+# Directories
+OBJ_DIR = obj
+BIN_DIR = bin
+
+# Source files
+MCPP_SRCS = mcpp/directive.c mcpp/eval.c mcpp/expand.c mcpp/mbchar.c \
+            mcpp/preproc.c mcpp/support.c mcpp/system.c mcpp/mcpp_main.c
+
+LIB_SRCS = lib/cxx.c lib/cxx_stdio.c lib/cxx_string.c lib/exception.c \
+           lib/gc.c lib/hashMap.c lib/list.c lib/stack.c lib/vector.c
+
+MAIN_SRC = src/main.c
+
+# Object files
+MCPP_OBJS = $(patsubst mcpp/%.c, $(OBJ_DIR)/%.o, $(MCPP_SRCS))
+LIB_OBJS = $(patsubst lib/%.c, $(OBJ_DIR)/lib_%.o, $(LIB_SRCS))
+NEW_MAIN_OBJ = $(patsubst src/%.c, $(OBJ_DIR)/%.o, $(MAIN_SRC))
+
+# Executable name
+TARGET = $(BIN_DIR)/mcpp
+
+all: $(TARGET)
+
+$(TARGET): $(NEW_MAIN_OBJ) $(MCPP_OBJS) $(LIB_OBJS)
+	@mkdir -p $(BIN_DIR)
+	$(CC) $(NEW_MAIN_OBJ) $(MCPP_OBJS) $(LIB_OBJS) -o $(TARGET)
+
+$(OBJ_DIR)/%.o: src/%.c
+	@mkdir -p $(OBJ_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/%.o: mcpp/%.c
+	@mkdir -p $(OBJ_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/lib_%.o: lib/%.c
+	@mkdir -p $(OBJ_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -rf $(OBJ_DIR) $(BIN_DIR)/mcpp
+
+.PHONY: all
+
